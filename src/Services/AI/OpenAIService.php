@@ -2,12 +2,13 @@
 
 namespace Condoedge\Chatbot\Services\AI;
 
-use OpenAI\Client;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Cache;
-use OpenAI\Exceptions\TransporterException;
-use OpenAI\Exceptions\ErrorException;
 use Condoedge\Chatbot\Services\AI\ChatbotAnalyticsService;
+use Condoedge\Chatbot\Services\AI\CondoEdgeKnowledgeService;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use OpenAI\Client;
+use OpenAI\Exceptions\ErrorException;
+use OpenAI\Exceptions\TransporterException;
 
 class OpenAIService
 {
@@ -290,7 +291,7 @@ class OpenAIService
     public function buildSystemMessage(string $userType, array $context = []): array
     {
         // Get knowledge service
-        $knowledgeService = app(\App\Services\AI\CondoEdgeKnowledgeService::class);
+        $knowledgeService = app(CondoEdgeKnowledgeService::class);
 
         $baseMessage = $this->config['system_messages'][$userType] ?? $this->config['system_messages']['authenticated'];
 
